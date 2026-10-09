@@ -1,0 +1,158 @@
+/* ==========================================================================
+   CSS Custom Properties & Design Tokens
+   Theme: Light (default) & Dark
+   Design Palette & Typography for Md. Ashraful Islam Portfolio
+   ========================================================================== */
+
+:root {
+  /* Color Palette - Light Mode (Default) */
+  --bg-primary: #f5f7ff;
+  --bg-secondary: #ebf0fc;
+  --bg-card: #ffffff;
+  --bg-card-hover: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.82);
+  --bg-glass-card: rgba(255, 255, 255, 0.7);
+  --bg-input: #f8faff;
+  --bg-tag: #eef2ff;
+  --bg-tag-hover: #e0e7ff;
+  
+  --text-primary: #1b2236;
+  --text-muted: #5b6478;
+  --text-light: #8893ab;
+  --text-inverse: #ffffff;
+  
+  --primary: #1f3864;
+  --primary-hover: #16294a;
+  --primary-rgb: 31, 56, 100;
+  --primary-light: rgba(31, 56, 100, 0.08);
+  
+  --accent: #6c4cf1;
+  --accent-hover: #5639d6;
+  --accent-rgb: 108, 76, 241;
+  --accent-light: rgba(108, 76, 241, 0.1);
+  --accent-gradient: linear-gradient(135deg, #1f3864 0%, #6c4cf1 100%);
+  --accent-gradient-glow: linear-gradient(135deg, rgba(31, 56, 100, 0.15) 0%, rgba(108, 76, 241, 0.15) 100%);
+
+  --border-color: rgba(31, 56, 100, 0.1);
+  --border-card: rgba(31, 56, 100, 0.08);
+  --border-focus: #6c4cf1;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(31, 56, 100, 0.04);
+  --shadow-md: 0 8px 24px rgba(31, 56, 100, 0.08);
+  --shadow-lg: 0 16px 40px rgba(31, 56, 100, 0.12);
+  --shadow-hover: 0 16px 36px rgba(108, 76, 241, 0.16);
+  --shadow-glow: 0 0 30px rgba(108, 76, 241, 0.2);
+
+  /* Status & Accents */
+  --badge-bg: rgba(108, 76, 241, 0.1);
+  --badge-text: #5639d6;
+  --badge-border: rgba(108, 76, 241, 0.25);
+  
+  --stratifyx-badge-bg: rgba(31, 56, 100, 0.08);
+  --stratifyx-badge-text: #1f3864;
+  --stratifyx-badge-border: rgba(31, 56, 100, 0.2);
+  
+  --code-live-btn-bg: #f0f4ff;
+  --code-live-btn-text: #1f3864;
+
+  /* Typography */
+  --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* Font Sizes */
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.25rem;     /* 20px */
+  --text-2xl: 1.5rem;     /* 24px */
+  --text-3xl: 1.875rem;   /* 30px */
+  --text-4xl: 2.25rem;    /* 36px */
+  --text-5xl: 3rem;       /* 48px */
+  --text-hero: 3.5rem;    /* 56px */
+
+  /* Spacing Scale (8px system) */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+  --space-20: 5rem;    /* 80px */
+  --space-24: 6rem;    /* 96px */
+
+  /* Layout */
+  --container-max-width: 1100px;
+  --nav-height: 72px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   Dark Mode Overrides
+   ========================================================================== */
+
+[data-theme="dark"] {
+  --bg-primary: #0b1020;
+  --bg-secondary: #0f172e;
+  --bg-card: #141a30;
+  --bg-card-hover: #19223e;
+  --bg-glass: rgba(11, 16, 32, 0.85);
+  --bg-glass-card: rgba(20, 26, 48, 0.75);
+  --bg-input: #12182c;
+  --bg-tag: #1c2544;
+  --bg-tag-hover: #26325d;
+
+  --text-primary: #e8ecf8;
+  --text-muted: #9aa4bf;
+  --text-light: #707d9e;
+  --text-inverse: #0b1020;
+
+  --primary: #6c8cff;
+  --primary-hover: #8ba5ff;
+  --primary-rgb: 108, 140, 255;
+  --primary-light: rgba(108, 140, 255, 0.12);
+
+  --accent: #9b7bff;
+  --accent-hover: #b49eff;
+  --accent-rgb: 155, 123, 255;
+  --accent-light: rgba(155, 123, 255, 0.15);
+  --accent-gradient: linear-gradient(135deg, #6c8cff 0%, #9b7bff 100%);
+  --accent-gradient-glow: linear-gradient(135deg, rgba(108, 140, 255, 0.2) 0%, rgba(155, 123, 255, 0.2) 100%);
+
+  --border-color: rgba(232, 236, 248, 0.1);
+  --border-card: rgba(232, 236, 248, 0.08);
+  --border-focus: #9b7bff;
+
+  /* Shadows in Dark Mode */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --shadow-hover: 0 16px 36px rgba(108, 140, 255, 0.22);
+  --shadow-glow: 0 0 35px rgba(155, 123, 255, 0.25);
+
+  /* Status & Accents */
+  --badge-bg: rgba(155, 123, 255, 0.15);
+  --badge-text: #bca6ff;
+  --badge-border: rgba(155, 123, 255, 0.3);
+
+  --stratifyx-badge-bg: rgba(108, 140, 255, 0.15);
+  --stratifyx-badge-text: #8eb1ff;
+  --stratifyx-badge-border: rgba(108, 140, 255, 0.3);
+
+  --code-live-btn-bg: #1a2342;
+  --code-live-btn-text: #c6d6ff;
+}

@@ -1,0 +1,371 @@
+/**
+ * Dynamic Content Renderer: js/render.js
+ * Generates DOM elements for Experience, Education, Skills, Projects,
+ * Achievements, Certifications, Volunteering, and Quick Facts from PORTFOLIO_DATA.
+ */
+
+(function () {
+  if (typeof PORTFOLIO_DATA === 'undefined') {
+    console.error('PORTFOLIO_DATA is not defined. Ensure js/data.js is loaded prior to js/render.js.');
+    return;
+  }
+
+  /**
+   * Helper: Escape HTML to prevent accidental injection
+   */
+  function escapeHTML(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  /**
+   * 1. Render Quick Facts (in About Section)
+   */
+  function renderQuickFacts() {
+    const container = document.getElementById('quick-facts-list');
+    if (!container || !PORTFOLIO_DATA.personalInfo.quickFacts) return;
+
+    const html = PORTFOLIO_DATA.personalInfo.quickFacts.map(function (fact) {
+      return `
+        <div class="fact-item">
+          <div class="fact-item-icon">
+            <i class="${escapeHTML(fact.icon)}" aria-hidden="true"></i>
+          </div>
+          <div class="fact-item-details">
+            <span class="fact-item-label">${escapeHTML(fact.label)}</span>
+            <span class="fact-item-val">${escapeHTML(fact.value)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    container.innerHTML = html;
+  }
+
+  /**
+   * 2. Render Experience & Leadership
+   */
+  function renderExperience() {
+    const container = document.getElementById('experience-container');
+    if (!container || !Array.isArray(PORTFOLIO_DATA.experience)) return;
+
+    const html = PORTFOLIO_DATA.experience.map(function (exp) {
+      const companyDisplay = exp.companyUrl
+        ? `<a href="${escapeHTML(exp.companyUrl)}" target="_blank" rel="noopener noreferrer" class="timeline-company-link">
+             ${escapeHTML(exp.company)} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" style="font-size: 0.75rem;"></i>
+           </a>`
+        : `<span class="timeline-company-name">${escapeHTML(exp.company)}</span>`;
+
+      const bulletsHtml = exp.description.map(function (bullet) {
+        return `<li>${escapeHTML(bullet)}</li>`;
+      }).join('');
+
+      return `
+        <div class="timeline-item reveal-fade">
+          <div class="timeline-marker" aria-hidden="true"></div>
+          <div class="timeline-card card">
+            <div class="timeline-header">
+              <h3 class="timeline-title">${escapeHTML(exp.role)}</h3>
+              <span class="timeline-period-badge">
+                <i class="fa-regular fa-calendar" aria-hidden="true"></i> ${escapeHTML(exp.period)}
+              </span>
+            </div>
+            <div class="timeline-company-row">
+              ${companyDisplay}
+              ${exp.location ? `<span class="timeline-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${escapeHTML(exp.location)}</span>` : ''}
+              ${exp.isLeadership ? `<span class="badge badge-stratifyx"><i class="fa-solid fa-crown" aria-hidden="true"></i> Leadership</span>` : ''}
+            </div>
+            <ul class="timeline-bullets">
+              ${bulletsHtml}
+            </ul>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    container.innerHTML = html;
+  }
+
+  /**
+   * 3. Render Education & Coursework
+   */
+  function renderEducation() {
+    const container = document.getElementById('education-container');
+    if (!container || !Array.isArray(PORTFOLIO_DATA.education)) return;
+
+    const html = PORTFOLIO_DATA.education.map(function (edu) {
+      const courseworkHtml = (edu.coursework && edu.coursework.length > 0)
+        ? `
+          <div class="coursework-container">
+            <span class="coursework-label">Relevant Coursework:</span>
+            <div class="coursework-tags">
+              ${edu.coursework.map(c => `<span class="coursework-tag">${escapeHTML(c)}</span>`).join('')}
+            </div>
+          </div>
+        `
+        : '';
+
+      return `
+        <div class="timeline-item reveal-fade">
+          <div class="timeline-marker" aria-hidden="true"></div>
+          <div class="timeline-card card">
+            <div class="timeline-header">
+              <h3 class="timeline-title">${escapeHTML(edu.degree)}</h3>
+              <span class="timeline-period-badge">
+                <i class="fa-regular fa-calendar" aria-hidden="true"></i> ${escapeHTML(edu.period)}
+              </span>
+            </div>
+            <div class="timeline-company-row">
+              <span class="timeline-company-name">${escapeHTML(edu.institution)}</span>
+            </div>
+            ${edu.grade ? `<div class="timeline-grade-badge"><i class="fa-solid fa-award" aria-hidden="true"></i> ${escapeHTML(edu.grade)}</div>` : ''}
+            ${courseworkHtml}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    container.innerHTML = html;
+  }
+
+  /**
+   * 4. Render Skills (Grouped tags, NO percentage bars)
+   */
+  function renderSkills() {
+    const container = document.getElementById('skills-container');
+    if (!container || !PORTFOLIO_DATA.skills) return;
+
+    const iconsMap = {
+      "Programming": "fa-solid fa-code",
+      "Databases & Frameworks": "fa-solid fa-database",
+      "Learning now": "fa-solid fa-rocket",
+      "Office & Tools": "fa-solid fa-toolbox",
+      "Professional": "fa-solid fa-users"
+    };
+
+    const categories = Object.keys(PORTFOLIO_DATA.skills);
+    const html = categories.map(function (category) {
+      const skillList = PORTFOLIO_DATA.skills[category] || [];
+      const icon = iconsMap[category] || "fa-solid fa-check";
+
+      const chipsHtml = skillList.map(function (skill) {
+        return `<span class="skill-chip">${escapeHTML(skill)}</span>`;
+      }).join('');
+
+      return `
+        <div class="skill-category-card card reveal-fade">
+          <div class="skill-category-header">
+            <div class="skill-category-icon">
+              <i class="${icon}" aria-hidden="true"></i>
+            </div>
+            <h3 class="skill-category-title">${escapeHTML(category)}</h3>
+          </div>
+          <div class="skill-tags-list">
+            ${chipsHtml}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    container.innerHTML = html;
+  }
+
+  /**
+   * Helper: Select icon for project placeholder banner
+   */
+  function getProjectIcon(project) {
+    if (project.id === 'reliefx') return 'fa-solid fa-hand-holding-droplet';
+    if (project.id === 'badrakanda-school') return 'fa-solid fa-school';
+    if (project.id === 'omni-calc') return 'fa-solid fa-calculator';
+    if (project.id === '5g-network') return 'fa-solid fa-tower-broadcast';
+    if (project.id === 'uplift') return 'fa-solid fa-car-side';
+    if (project.id === 'library-mgmt') return 'fa-solid fa-book-bookmark';
+    if (project.id === 'digital-lock') return 'fa-solid fa-lock';
+    if (project.id === 'fire-alarm') return 'fa-solid fa-bell';
+    if (project.id === 'compiler-design') return 'fa-solid fa-terminal';
+
+    if (project.category === 'Database') return 'fa-solid fa-database';
+    if (project.category === 'AI & Systems') return 'fa-solid fa-microchip';
+    if (project.category === 'Hardware & Lab') return 'fa-solid fa-bolt';
+    return 'fa-solid fa-laptop-code';
+  }
+
+  /**
+   * 5. Render Projects
+   */
+  function renderProjects() {
+    const container = document.getElementById('projects-grid');
+    if (!container || !Array.isArray(PORTFOLIO_DATA.projects)) return;
+
+    const html = PORTFOLIO_DATA.projects.map(function (p) {
+      const bannerIcon = getProjectIcon(p);
+      const titleLinkUrl = p.liveLink || p.codeLink;
+      
+      const titleHtml = titleLinkUrl
+        ? `<a href="${escapeHTML(titleLinkUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(p.title)}</a>`
+        : escapeHTML(p.title);
+
+      const tagsHtml = (p.tags || []).map(function (t) {
+        return `<span class="project-tag-chip">${escapeHTML(t)}</span>`;
+      }).join('');
+
+      // Build Link Buttons (Only if link is present)
+      const hasLinks = Boolean(p.codeLink || p.liveLink);
+      let linksHtml = '';
+
+      if (hasLinks) {
+        linksHtml = `
+          <div class="project-links">
+            ${p.codeLink ? `
+              <a href="${escapeHTML(p.codeLink)}" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="View source code on GitHub">
+                <i class="fa-brands fa-github" aria-hidden="true"></i> Code
+              </a>
+            ` : ''}
+            ${p.liveLink ? `
+              <a href="${escapeHTML(p.liveLink)}" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="View live project">
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live
+              </a>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      return `
+        <article class="project-card card reveal-fade" data-category="${escapeHTML(p.category)}">
+          <div class="project-banner">
+            <div class="project-banner-pattern" aria-hidden="true"></div>
+            <i class="${bannerIcon} project-banner-icon" aria-hidden="true"></i>
+          </div>
+          <div class="project-body">
+            <div class="project-category-row">
+              <span class="project-category-badge">${escapeHTML(p.category)}</span>
+            </div>
+            <h3 class="project-title">${titleHtml}</h3>
+            <p class="project-description">${escapeHTML(p.description)}</p>
+            <div class="project-tags">
+              ${tagsHtml}
+            </div>
+            ${linksHtml}
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    container.innerHTML = html;
+  }
+
+  /**
+   * 6. Render Achievements & Events
+   */
+  function renderAchievements() {
+    const container = document.getElementById('achievements-container');
+    if (!container || !Array.isArray(PORTFOLIO_DATA.achievements)) return;
+
+    const html = PORTFOLIO_DATA.achievements.map(function (item) {
+      return `
+        <div class="achievement-card card reveal-fade">
+          <div class="achievement-top">
+            <h3 class="achievement-title">${escapeHTML(item.title)}</h3>
+            ${item.badge ? `<span class="achievement-badge">${escapeHTML(item.badge)}</span>` : ''}
+          </div>
+          <div class="achievement-org">${escapeHTML(item.organization)}</div>
+          <p class="achievement-desc">${escapeHTML(item.detail)}</p>
+        </div>
+      `;
+    }).join('');
+
+    container.innerHTML = html;
+  }
+
+  /**
+   * 7. Render Certifications
+   */
+  function renderCertifications() {
+    const container = document.getElementById('certifications-container');
+    if (!container || !Array.isArray(PORTFOLIO_DATA.certifications)) return;
+
+    const html = PORTFOLIO_DATA.certifications.map(function (cert) {
+      return `
+        <div class="cert-card card reveal-fade">
+          <div class="cert-icon-box">
+            <i class="${escapeHTML(cert.icon || 'fa-solid fa-certificate')}" aria-hidden="true"></i>
+          </div>
+          <div class="cert-info">
+            <h3 class="cert-title">${escapeHTML(cert.title)}</h3>
+            <span class="cert-issuer">${escapeHTML(cert.issuer)}</span>
+            <span class="cert-period"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> ${escapeHTML(cert.period)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    container.innerHTML = html;
+  }
+
+  /**
+   * 8. Render Volunteering
+   */
+  function renderVolunteering() {
+    const container = document.getElementById('volunteering-container');
+    if (!container || !Array.isArray(PORTFOLIO_DATA.volunteering)) return;
+
+    const cardsHtml = PORTFOLIO_DATA.volunteering.map(function (vol) {
+      return `
+        <div class="volunteering-card card reveal-fade">
+          <span class="volunteering-role">${escapeHTML(vol.role)}</span>
+          <h3 class="volunteering-title">${escapeHTML(vol.title)}</h3>
+          <div class="volunteering-host">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${escapeHTML(vol.host)}
+          </div>
+          <p class="volunteering-desc">${escapeHTML(vol.description)}</p>
+        </div>
+      `;
+    }).join('');
+
+    const quoteHtml = PORTFOLIO_DATA.volunteeringHighlight
+      ? `
+        <div class="volunteering-quote-banner reveal-fade">
+          <i class="fa-solid fa-quote-left quote-icon" aria-hidden="true"></i>
+          <p class="quote-text">${escapeHTML(PORTFOLIO_DATA.volunteeringHighlight)}</p>
+        </div>
+      `
+      : '';
+
+    container.innerHTML = `
+      <div class="volunteering-cards-grid">
+        ${cardsHtml}
+      </div>
+      ${quoteHtml}
+    `;
+  }
+
+  /**
+   * Execute full render cycle
+   */
+  function renderAll() {
+    renderQuickFacts();
+    renderExperience();
+    renderEducation();
+    renderSkills();
+    renderProjects();
+    renderAchievements();
+    renderCertifications();
+    renderVolunteering();
+
+    // Trigger re-observing newly added dynamic cards
+    if (typeof window.refreshScrollReveal === 'function') {
+      window.refreshScrollReveal();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderAll);
+  } else {
+    renderAll();
+  }
+})();

@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ashrafulislam</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Personal portfolio of Md. Ashraful Islam - CSE Undergraduate at Daffodil International University, CEO at StratifyX Global, Aspiring Software Engineer, AI & Machine Learning Enthusiast, and Researcher.">
+  <meta name="keywords" content="Md. Ashraful Islam, Ashraful Islam, Software Engineer, AI, Machine Learning, StratifyX Global, DIU, Portfolio, Bangladesh">
+  <meta name="author" content="Md. Ashraful Islam">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ashrafulislam-25abir.github.io/">
+
+  <!-- Theme Color for Mobile Browsers -->
+  <meta name="theme-color" content="#1f3864" id="theme-color-meta">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ashrafulislam-25abir.github.io/">
+  <meta property="og:title" content="Md. Ashraful Islam | Portfolio">
+  <meta property="og:description" content="CSE Undergraduate • Aspiring Software Engineer • AI & Machine Learning Enthusiast • CEO at StratifyX Global">
+  <meta property="og:image" content="assets/images/og-image.png">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://ashrafulislam-25abir.github.io/">
+  <meta property="twitter:title" content="Md. Ashraful Islam | Portfolio">
+  <meta property="twitter:description" content="CSE Undergraduate • Aspiring Software Engineer • AI & Machine Learning Enthusiast • CEO at StratifyX Global">
+  <meta property="twitter:image" content="assets/images/og-image.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Google Fonts: Poppins (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons Free CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Stylesheets in Modular Order -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Header & Sticky Blurred Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-container">
+      <a href="#hero" class="navbar-logo" aria-label="Md. Ashraful Islam Homepage">
+        Ashraful<span class="logo-dot">.</span>
+      </a>
+
+      <!-- Desktop & Mobile Navigation Links -->
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#achievements" class="nav-link">Achievements</a></li>
+          <li><a href="#certifications" class="nav-link">Certifications</a></li>
+          <li><a href="#volunteering" class="nav-link">Volunteering</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Theme Switcher & Mobile Menu Trigger -->
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+        <button id="hamburger-btn" class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==========================================================================
+         1. HERO SECTION
+         ========================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="hero-glow-bg" aria-hidden="true"></div>
+      <div class="container hero-container">
+        
+        <div class="hero-text-col reveal-fade">
+          <div class="hero-greeting">
+            <span class="wave-emoji" aria-hidden="true">👋</span> Hi, I'm
+          </div>
+          
+          <h1 class="hero-name">Md. Ashraful Islam</h1>
+          
+          <div class="hero-typing-wrapper">
+            <span class="typing-prefix">I am an&nbsp;</span>
+            <span class="typing-text" id="typing-text"></span>
+            <span class="typing-cursor" aria-hidden="true">|</span>
+          </div>
+
+          <!-- Highlight Pill linking to StratifyX Global -->
+          <div class="hero-badge-container">
+            <a href="https://stratifyxglobal.com" target="_blank" rel="noopener noreferrer" class="stratifyx-pill" title="Visit StratifyX Global">
+              <span class="pill-dot"></span>
+              <span class="pill-title">CEO at StratifyX Global</span>
+              <i class="fa-solid fa-arrow-up-right-from-square pill-icon" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <p class="hero-bio">
+            CSE undergraduate at Daffodil International University passionate about building practical software solutions, exploring Artificial Intelligence &amp; Machine Learning, and leading technology initiatives.
+          </p>
+
+          <div class="hero-cta-buttons">
+            <a href="#projects" class="btn btn-primary">
+              <i class="fa-solid fa-code" aria-hidden="true"></i> View Projects
+            </a>
+            <a href="assets/cv/Md_Ashraful_Islam_CV.docx" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="download-cv-btn" download>
+              <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download CV
+            </a>
+            <a href="#contact" class="btn btn-outline">
+              <i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Contact Me
+            </a>
+          </div>
+
+          <!-- Social Icons with Tooltips -->
+          <div class="hero-social-links" aria-label="Social and Professional Links">
+            <a href="https://github.com/ashrafulislam-25abir" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub Profile" title="GitHub">
+              <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/md-ashraful-islam25/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn Profile" title="LinkedIn">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="mailto:ashrafulislam.personal.info@gmail.com" class="social-icon" aria-label="Send Email" title="Email">
+              <i class="fa-solid fa-envelope"></i>
+            </a>
+            <a href="https://stratifyxglobal.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="StratifyX Global Website" title="StratifyX Global">
+              <i class="fa-solid fa-globe"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Photo / Avatar Column -->
+        <div class="hero-image-col reveal-fade">
+          <div class="photo-card-wrapper">
+            <div class="photo-glow" aria-hidden="true"></div>
+            <div class="photo-frame">
+              <img 
+                src="assets/images/profile.jpg" 
+                alt="Md. Ashraful Islam" 
+                id="hero-profile-img" 
+                class="hero-img"
+                onerror="this.style.display='none'; document.getElementById('hero-fallback-avatar').style.display='flex';"
+              >
+              <!-- Graceful Avatar Fallback if photo not yet placed -->
+              <div id="hero-fallback-avatar" class="avatar-fallback" style="display: none;">
+                <span class="avatar-initials">AI</span>
+                <span class="avatar-role">CEO @ StratifyX Global</span>
+              </div>
+            </div>
+            <!-- Decorative Status Pill -->
+            <div class="photo-floating-badge">
+              <span class="status-indicator"></span>
+              <span>Open to Innovation &amp; Research</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Animated Counters Strip under Hero -->
+      <div class="hero-counters-strip">
+        <div class="container counters-grid" id="counters-container">
+          <div class="counter-item">
+            <div class="counter-number-row">
+              <span class="counter-value" id="counter-projects" data-target="9">0</span>
+              <span class="counter-plus">+</span>
+            </div>
+            <span class="counter-label">Projects Built</span>
+          </div>
+
+          <div class="counter-item">
+            <div class="counter-number-row">
+              <span class="counter-value" id="counter-certs" data-target="6">0</span>
+              <span class="counter-plus">+</span>
+            </div>
+            <span class="counter-label">Certifications</span>
+          </div>
+
+          <div class="counter-item">
+            <div class="counter-number-row">
+              <span class="counter-value" id="counter-achievements" data-target="7">0</span>
+              <span class="counter-plus">+</span>
+            </div>
+            <span class="counter-label">Events &amp; Achievements</span>
+          </div>
+
+          <div class="counter-item">
+            <div class="counter-number-row">
+              <span class="counter-value" id="counter-leadership" data-target="1">0</span>
+              <span class="counter-plus">+</span>
+            </div>
+            <span class="counter-label">Years Leading StratifyX Global</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         2. ABOUT SECTION
+         ========================================================================== -->
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="section-header reveal-fade">
+          <span class="section-tag">About Me</span>
+          <h2 class="section-title">Background &amp; Aspirations</h2>
+          <p class="section-subtitle">Bridging academic excellence in Computer Science with executive leadership and real-world technology initiatives.</p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Text Bio -->
+          <div class="about-bio-card card reveal-fade">
+            <div class="about-paragraphs" id="about-paragraphs">
+              <!-- Rendered dynamically or pre-populated for SEO -->
+              <p>
+                I am a Computer Science and Engineering (CSE) undergraduate at Daffodil International University with a strong interest in Software Engineering, Artificial Intelligence, Machine Learning, and research. I enjoy building practical solutions, exploring emerging technologies, and continuously expanding my technical knowledge.
+              </p>
+              <p>
+                Beyond academics, I serve as the CEO of <a href="https://stratifyxglobal.com" target="_blank" rel="noopener noreferrer" class="text-highlight">StratifyX Global</a>, where I lead initiatives in research, content development, and project management while collaborating with multidisciplinary teams. These experiences have strengthened my leadership, communication, and organizational skills.
+              </p>
+              <p>
+                I am passionate about learning, solving real-world problems through technology, and contributing to impactful software, Artificial Intelligence, Machine Learning, and research projects while continuously growing as a future Software Engineer and AI/ML Engineer.
+              </p>
+            </div>
+          </div>
+
+          <!-- Quick Facts Card -->
+          <div class="about-facts-card card reveal-fade">
+            <div class="facts-header">
+              <i class="fa-solid fa-address-card facts-icon" aria-hidden="true"></i>
+              <h3>Quick Facts</h3>
+            </div>
+            <div class="facts-list" id="quick-facts-list">
+              <!-- Rendered by js/render.js -->
+            </div>
+            <div class="about-facts-highlight">
+              <span class="highlight-title">Executive Role</span>
+              <p>Chief Executive Officer at <a href="https://stratifyxglobal.com" target="_blank" rel="noopener noreferrer">StratifyX Global</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         3. EXPERIENCE & LEADERSHIP SECTION
+         ========================================================================== -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal-fade">
+          <span class="section-tag">Career &amp; Roles</span>
+          <h2 class="section-title">Experience &amp; Leadership</h2>
+          <p class="section-subtitle">Leadership responsibilities, team coordination, and quality assurance contributions.</p>
+        </div>
+
+        <div class="timeline-wrapper" id="experience-container">
+          <!-- Built dynamically by js/render.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         4. EDUCATION SECTION
+         ========================================================================== -->
+    <section class="section section-alt" id="education">
+      <div class="container">
+        <div class="section-header reveal-fade">
+          <span class="section-tag">Academics</span>
+          <h2 class="section-title">Education &amp; Coursework</h2>
+          <p class="section-subtitle">Academic milestones, foundational computer science studies, and scholastic achievements.</p>
+        </div>
+
+        <div class="timeline-wrapper" id="education-container">
+          <!-- Built dynamically by js/render.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         5. SKILLS SECTION
+         ========================================================================== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal-fade">
+          <span class="section-tag">Technical Competencies</span>
+          <h2 class="section-title">Skills &amp; Expertise</h2>
+          <p class="section-subtitle">Categorized competencies across software engineering, databases, emerging AI, and professional leadership.</p>
+        </div>
+
+        <div class="skills-grid" id="skills-container">
+          <!-- Built dynamically by js/render.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         6. PROJECTS SECTION
+         ========================================================================== -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-header reveal-fade">
+          <span class="section-tag">Portfolio Showcase</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">A collection of systems, database solutions, network designs, and lab projects.</p>
+        </div>
+
+        <!-- Filter Buttons Bar -->
+        <div class="projects-filter-bar reveal-fade" id="projects-filter" role="tablist" aria-label="Project Categories">
+          <button class="filter-btn active" data-filter="All" role="tab" aria-selected="true">All</button>
+          <button class="filter-btn" data-filter="Web & Software" role="tab" aria-selected="false">Web &amp; Software</button>
+          <button class="filter-btn" data-filter="Database" role="tab" aria-selected="false">Database</button>
+          <button class="filter-btn" data-filter="AI & Systems" role="tab" aria-selected="false">AI &amp; Systems</button>
+          <button class="filter-btn" data-filter="Hardware & Lab" role="tab" aria-selected="false">Hardware &amp; Lab</button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid" id="projects-grid">
+          <!-- Built and filtered dynamically by js/render.js & js/projects.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         7. ACHIEVEMENTS & EVENTS SECTION
+         ========================================================================== -->
+    <section class="section" id="achievements">
+      <div class="container">
+        <div class="section-header reveal-fade">
+          <span class="section-tag">Milestones</span>
+          <h2 class="section-title">Achievements &amp; Events</h2>
+          <p class="section-subtitle">Competitions, academic presentations, hackathons, and olympiad participations.</p>
+        </div>
+
+        <div class="achievements-grid" id="achievements-container">
+          <!-- Built dynamically by js/render.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         8. CERTIFICATIONS SECTION
+         ========================================================================== -->
+    <section class="section section-alt" id="certifications">
+      <div class="container">
+        <div class="section-header reveal-fade">
+          <span class="section-tag">Verified Credentials</span>
+          <h2 class="section-title">Certifications &amp; Training</h2>
+          <p class="section-subtitle">Workshops, specialized courses, and skill certifications.</p>
+        </div>
+
+        <div class="certifications-grid" id="certifications-container">
+          <!-- Built dynamically by js/render.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         9. VOLUNTEERING SECTION
+         ========================================================================== -->
+    <section class="section" id="volunteering">
+      <div class="container">
+        <div class="section-header reveal-fade">
+          <span class="section-tag">Community &amp; Service</span>
+          <h2 class="section-title">Volunteering &amp; Organizing</h2>
+          <p class="section-subtitle">Active contributions to collegiate programming events and community programs.</p>
+        </div>
+
+        <div class="volunteering-wrapper" id="volunteering-container">
+          <!-- Built dynamically by js/render.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         10. CONTACT SECTION
+         ========================================================================== -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-header reveal-fade">
+          <span class="section-tag">Get In Touch</span>
+          <h2 class="section-title">Contact Me</h2>
+          <p class="section-subtitle">Have a project idea, research proposal, or collaboration in mind? Feel free to reach out!</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Information & Quick Actions -->
+          <div class="contact-info-card card reveal-fade">
+            <h3 class="contact-card-title">Let's Connect</h3>
+            <p class="contact-card-desc">
+              I am always open to discussing new software projects, AI/ML research collaborations, or leadership opportunities.
+            </p>
+
+            <div class="contact-items-list">
+              <div class="contact-item">
+                <div class="contact-icon-box">
+                  <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                </div>
+                <div class="contact-item-details">
+                  <span class="contact-label">Email</span>
+                  <a href="mailto:ashrafulislam.personal.info@gmail.com" class="contact-value" id="contact-email-link">
+                    ashrafulislam.personal.info@gmail.com
+                  </a>
+                  <button type="button" class="copy-email-btn" id="copy-email-btn" aria-label="Copy email address to clipboard">
+                    <i class="fa-regular fa-copy" aria-hidden="true"></i> Copy Email
+                  </button>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon-box">
+                  <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                </div>
+                <div class="contact-item-details">
+                  <span class="contact-label">Phone</span>
+                  <a href="tel:01730634759" class="contact-value">01730634759</a>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon-box">
+                  <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                </div>
+                <div class="contact-item-details">
+                  <span class="contact-label">Location</span>
+                  <span class="contact-value">Birulia, Savar, Dhaka, Bangladesh</span>
+                  <span class="contact-subtext">(Daffodil International University)</span>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon-box">
+                  <i class="fa-solid fa-building-user" aria-hidden="true"></i>
+                </div>
+                <div class="contact-item-details">
+                  <span class="contact-label">Organization</span>
+                  <a href="https://stratifyxglobal.com" target="_blank" rel="noopener noreferrer" class="contact-value highlight-link">
+                    StratifyX Global <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Social Links inside Contact Card -->
+            <div class="contact-social-bar">
+              <span class="social-bar-label">Profiles:</span>
+              <div class="social-bar-icons">
+                <a href="https://github.com/ashrafulislam-25abir" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="GitHub">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/md-ashraful-islam25/" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="LinkedIn">
+                  <i class="fa-brands fa-linkedin-in"></i> LinkedIn
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form (Direct mailto trigger with friendly validation) -->
+          <div class="contact-form-card card reveal-fade">
+            <h3 class="contact-card-title">Send a Direct Message</h3>
+            <p class="contact-card-desc">Fill in the form below to immediately compose and send an email via your default email client.</p>
+
+            <form id="contact-form" novalidate>
+              <div class="form-group">
+                <label for="contact-name" class="form-label">Your Name <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <i class="fa-regular fa-user input-icon" aria-hidden="true"></i>
+                  <input type="text" id="contact-name" name="name" class="form-input" placeholder="e.g. John Doe" required autocomplete="name">
+                </div>
+                <div class="form-error-msg" id="name-error" role="alert"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email" class="form-label">Your Email <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <i class="fa-regular fa-envelope input-icon" aria-hidden="true"></i>
+                  <input type="email" id="contact-email" name="email" class="form-input" placeholder="e.g. john@example.com" required autocomplete="email">
+                </div>
+                <div class="form-error-msg" id="email-error" role="alert"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-subject" class="form-label">Subject <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-tag input-icon" aria-hidden="true"></i>
+                  <input type="text" id="contact-subject" name="subject" class="form-input" placeholder="e.g. Project Inquiry / Collaboration" required>
+                </div>
+                <div class="form-error-msg" id="subject-error" role="alert"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label">Message <span class="required">*</span></label>
+                <div class="input-wrapper textarea-wrapper">
+                  <i class="fa-regular fa-message input-icon textarea-icon" aria-hidden="true"></i>
+                  <textarea id="contact-message" name="message" class="form-input form-textarea" rows="4" placeholder="Write your message here..." required></textarea>
+                </div>
+                <div class="form-error-msg" id="message-error" role="alert"></div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-submit" id="submit-contact-btn">
+                <span>Send Message</span>
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       11. FOOTER
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        Ashraful<span class="logo-dot">.</span>
+      </div>
+      
+      <p class="footer-tagline">
+        CSE Undergraduate • Aspiring Software Engineer • AI &amp; Machine Learning Enthusiast
+      </p>
+
+      <a href="https://stratifyxglobal.com" target="_blank" rel="noopener noreferrer" class="footer-stratifyx">
+        <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+        <span>Chief Executive Officer @ StratifyX Global</span>
+        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+      </a>
+
+      <div class="footer-social-links" aria-label="Footer Social Links">
+        <a href="https://github.com/ashrafulislam-25abir" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/md-ashraful-islam25/" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="mailto:ashrafulislam.personal.info@gmail.com" class="footer-social-btn" aria-label="Email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+        <a href="https://stratifyxglobal.com" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="StratifyX Website">
+          <i class="fa-solid fa-globe"></i>
+        </a>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> Md. Ashraful Islam. All rights reserved.</p>
+        <p>Built with clean HTML, CSS &amp; Vanilla JavaScript.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back to Top Button -->
+  <button id="back-to-top" class="back-to-top" aria-label="Scroll back to top" title="Back to top">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- Classic Scripts in Prescribed Dependency Order -->
+  <script defer src="js/data.js"></script>
+  <script defer src="js/theme.js"></script>
+  <script defer src="js/navbar.js"></script>
+  <script defer src="js/typing.js"></script>
+  <script defer src="js/reveal.js"></script>
+  <script defer src="js/render.js"></script>
+  <script defer src="js/projects.js"></script>
+  <script defer src="js/contact.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
