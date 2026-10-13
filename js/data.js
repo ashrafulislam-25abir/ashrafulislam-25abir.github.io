@@ -150,7 +150,7 @@ const PORTFOLIO_DATA = {
       tags: ["MySQL", "Stored Procedures", "Triggers"],
       codeLink: "https://github.com/ashrafulislam-25abir/ReliefX-Smart-Flood-Relief-Management-System",
       liveLink: "https://lnkd.in/gYc_V5Zr",
-      image: null
+      image: "assets/images/projects/reliefx.jpg"
     },
     {
       id: "badrakanda-school",
@@ -160,7 +160,7 @@ const PORTFOLIO_DATA = {
       tags: ["Web", "QA"],
       codeLink: null,
       liveLink: "https://badrakandahighschool.edu.bd/",
-      image: null
+      image: "assets/images/projects/badrakanda-school.jpg"
     },
     {
       id: "omni-calc",
@@ -170,7 +170,7 @@ const PORTFOLIO_DATA = {
       tags: ["C/C++", "Bison"],
       codeLink: "https://github.com/ashrafulislam-25abir/OmniCalc_A-MultiModel-DSL-Calculator",
       liveLink: null,
-      image: null
+      image: "assets/images/projects/omni-calc.jpg"
     },
     {
       id: "5g-network",
@@ -243,31 +243,46 @@ const PORTFOLIO_DATA = {
       detail: "Proudly represented StratifyX Global alongside teammates Gulam Sakaria and Sumiya Akter Nirjona in the competitive AI Hackathon and Vibe Coding track. Built 'SafeOrder Wallet' under pressure—an innovative AI-assisted seller trust check, held payment escrow, and dispute resolution system addressing trust issues in Facebook commerce. Awarded Certificate of Participation, kits, and gifts.",
       badge: "Hackathon Participant",
       link: "https://safeorder.stratifyxglobal.com/",
-      linkText: "Try SafeOrder Wallet"
+      linkText: "Try SafeOrder Wallet",
+      image: "assets/images/certificates/cert-ai-dev-fest-2026.jpg"
     },
     {
       title: "Promptcraft Challenge Participant",
       organization: "5th National Data Science Summit 2026 (DIU Dept. of Software Engineering & Data Science Lab)",
       detail: "Represented StratifyX Global in the competitive Promptcraft Challenge. Awarded Certificate of Participation.",
-      badge: "Certificate of Participation"
+      badge: "Certificate of Participation",
+      image: "assets/images/certificates/cert-promptcraft-2026.jpg",
+      eventImage: "assets/images/events/event-promptcraft-summit.jpg"
     },
     {
       title: "Idea Presentation at ICADHI 2026",
       organization: "IEEE International Congress on AI & Digital Health Innovations, DIU",
-      detail: "Presented an innovative idea at the international congress. Awarded Token of Participation.",
-      badge: "Token of Participation"
+      detail: "Presented an innovative idea at the international congress. Recognized among the Top 45 ideas representing Team StratifyX Global.",
+      badge: "Top 45 Ideas",
+      image: "assets/images/certificates/cert-icadhi-2026.jpg",
+      eventImage: "assets/images/events/event-icadhi-stratifyx-top45.jpg"
     },
     {
       title: "Generative AI Presentation",
       organization: "Compiler Design Course, DIU",
-      detail: "Presented on the emerging applications and architecture of Generative AI.",
-      badge: "Academic Presentation"
+      detail: "Presented on the emerging applications and architecture of Generative AI, prompt engineering principles, and best practices.",
+      badge: "Academic Presentation",
+      eventImage: "assets/images/events/event-generative-ai-presentation.jpg"
     },
     {
       title: "TypeTrek Face-Off Typing Contest",
       organization: "DIU Computer & Programming Club",
-      detail: "Secured 35th place in the Fall 2025 speed typing competition.",
-      badge: "35th Place"
+      detail: "Secured 35th place in the Fall 2025 speed typing competition with 36.33 WPM.",
+      badge: "35th Place",
+      image: "assets/images/certificates/cert-typetrek-2025.jpg",
+      eventImage: "assets/images/events/event-typetrek-leaderboard.jpg"
+    },
+    {
+      title: "World Migratory Bird Day Art Competition",
+      organization: "Bangladesh Forest Department & Nature Conservation Society (NCS)",
+      detail: "Awarded Second Position in the Group A Art Competition on World Migratory Bird Day (May 10, 2017).",
+      badge: "2nd Position",
+      image: "assets/images/certificates/cert-migratory-bird-day-2017.jpg"
     },
     {
       title: "Unlock the Algorithms Contest",
@@ -293,32 +308,58 @@ const PORTFOLIO_DATA = {
     {
       title: "AI DEV FEST 2026 (AI Hackathon & Vibe Coding Track)",
       issuer: "DIU Computer & Programming Club (DIU CPC)",
-      period: "2026",
-      icon: "fa-solid fa-laptop-code"
+      period: "October 2026",
+      icon: "fa-solid fa-laptop-code",
+      image: "assets/images/certificates/cert-ai-dev-fest-2026.jpg"
     },
     {
-      title: "TypeTrek Face-Off",
+      title: "Promptcraft Challenge - Data Science Summit 2026",
+      issuer: "DIU Dept. of Software Engineering & Data Science Lab",
+      period: "July 2026",
+      icon: "fa-solid fa-wand-magic-sparkles",
+      image: "assets/images/certificates/cert-promptcraft-2026.jpg"
+    },
+    {
+      title: "Idea Presentation at ICADHI 2026",
+      issuer: "IEEE Congress on AI & Digital Health Innovations, DIU",
+      period: "June 2026",
+      icon: "fa-solid fa-brain",
+      image: "assets/images/certificates/cert-icadhi-2026.jpg"
+    },
+    {
+      title: "TypeTrek Face-Off Speed Typing",
       issuer: "DIU Computer & Programming Club",
       period: "Fall 2025",
-      icon: "fa-solid fa-keyboard"
+      icon: "fa-solid fa-keyboard",
+      image: "assets/images/certificates/cert-typetrek-2025.jpg"
     },
     {
       title: "Art of Problem Definition",
-      issuer: "Passport to Earning Bangladesh, UNICEF",
+      issuer: "Passport to Earning Bangladesh, UNICEF (Generation Unlimited)",
       period: "December 2025",
-      icon: "fa-solid fa-lightbulb"
+      icon: "fa-solid fa-lightbulb",
+      image: "assets/images/certificates/cert-art-of-problem-definition.jpg"
     },
     {
-      title: "DIU_CYBERCON Workshop",
-      issuer: "Daffodil International University",
-      period: "August 2025",
-      icon: "fa-solid fa-shield-halved"
+      title: "DIU_CYBERCON Workshop (AI Red Team & Threat Intelligence)",
+      issuer: "Cyber Security Club, Daffodil International University",
+      period: "October 2025",
+      icon: "fa-solid fa-shield-halved",
+      image: "assets/images/certificates/cert-cybercon-2025.jpg"
     },
     {
       title: "Smart Nanomaterials: Where Medicine, Energy, Material Science & AI Converge",
-      issuer: "NanoBio Technology Center (NBTC), DIU",
+      issuer: "NanoBio Technology Center (NBTC), DIU & Coppin State University, USA",
       period: "2025",
-      icon: "fa-solid fa-atom"
+      icon: "fa-solid fa-atom",
+      image: "assets/images/certificates/cert-nanomaterials-ai-2025.jpg"
+    },
+    {
+      title: "World Migratory Bird Day 2017 (2nd Position - Art)",
+      issuer: "Bangladesh Forest Department & Nature Conservation Society (NCS)",
+      period: "May 2017",
+      icon: "fa-solid fa-palette",
+      image: "assets/images/certificates/cert-migratory-bird-day-2017.jpg"
     },
     {
       title: "Microsoft 365 Copilot Learning Path",
@@ -339,13 +380,17 @@ const PORTFOLIO_DATA = {
       title: "ICPC Asia Dhaka Regional Contest 2024",
       role: "Event Organizer & Volunteer",
       host: "Daffodil International University (DIU)",
-      description: "Helped organize the prestigious regional collegiate programming contest, building leadership, event coordination, teamwork and communication skills."
+      description: "Helped organize the prestigious regional collegiate programming contest, building leadership, event coordination, teamwork and communication skills.",
+      certificate: "assets/images/certificates/cert-icpc-volunteer-2024.jpg",
+      image: "assets/images/events/event-icpc-volunteer.jpg"
     },
     {
       title: "Monon-Moncho: The Mindset Olympiad",
       role: "Event Volunteer",
       host: "Inter-College Competition 2025, Hosted by DIU",
-      description: "Assisted in program operations, welcoming participants, and managing logistic arrangements."
+      description: "Assisted in program operations, welcoming participants, and managing logistic arrangements.",
+      certificate: "assets/images/certificates/cert-mindset-olympiad-volunteer.jpg",
+      image: "assets/images/events/event-mindset-olympiad-team.jpg"
     }
   ],
 

@@ -194,7 +194,7 @@
 
           <div class="counter-item">
             <div class="counter-number-row">
-              <span class="counter-value" id="counter-certs" data-target="7">0</span>
+              <span class="counter-value" id="counter-certs" data-target="10">0</span>
               <span class="counter-plus">+</span>
             </div>
             <span class="counter-label">Certifications</span>
@@ -202,7 +202,7 @@
 
           <div class="counter-item">
             <div class="counter-number-row">
-              <span class="counter-value" id="counter-achievements" data-target="8">0</span>
+              <span class="counter-value" id="counter-achievements" data-target="9">0</span>
               <span class="counter-plus">+</span>
             </div>
             <span class="counter-label">Events &amp; Achievements</span>
@@ -578,6 +578,25 @@
 
   <!-- Toast Notification Container -->
   <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- Universal Lightbox Modal for Certificates & Images -->
+  <div id="image-modal" class="image-modal" aria-hidden="true" role="dialog" aria-label="Certificate and Image Preview">
+    <div class="modal-backdrop" onclick="closeImageModal()"></div>
+    <div class="modal-dialog">
+      <button class="modal-close-btn" onclick="closeImageModal()" aria-label="Close Preview" title="Close (Esc)">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-body">
+        <img id="modal-img" src="" alt="Preview" class="modal-img" />
+        <div class="modal-caption-bar">
+          <span id="modal-caption" class="modal-caption"></span>
+          <a id="modal-download-btn" href="" target="_blank" rel="noopener noreferrer" class="modal-ext-btn" title="Open high resolution image in new tab">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Full Resolution
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Classic Scripts in Prescribed Dependency Order -->
   <script defer src="js/data.js"></script>

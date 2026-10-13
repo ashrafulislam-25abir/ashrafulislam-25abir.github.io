@@ -43,9 +43,10 @@ portfolio/
 │   └── main.js                Core initializer
 └── assets/
     ├── images/
-    │   ├── profile.jpg        Profile photo (640x640px)
-    │   ├── og-image.png       Social media preview image (1200x630px)
-    │   └── projects/          Project screenshots or banners
+    │   ├── profile.jpg        Executive profile portrait (640x640px)
+    │   ├── projects/          Project photos (ReliefX, Badrakanda School, OmniCalc)
+    │   ├── certificates/      Certificates (AI Dev Fest, Promptcraft, ICADHI, CyberCon, UNICEF...)
+    │   └── events/            Event and presentation photos (Summit, ICADHI, Class Presentation...)
     ├── favicon.svg            Custom initials tab icon
     └── cv/
         └── Md_Ashraful_Islam_CV.docx   Curriculum Vitae for the Download button
