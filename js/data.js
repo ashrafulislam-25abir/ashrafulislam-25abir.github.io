@@ -45,6 +45,7 @@ const PORTFOLIO_DATA = {
       isLeadership: true,
       description: [
         "Lead initiatives in research, content development and project management, collaborating with multidisciplinary teams.",
+        "Represented StratifyX Global at AI DEV FEST 2026 (AI Hackathon & Vibe Coding Track), building and presenting the SafeOrder Wallet prototype with teammates Gulam Sakaria and Sumiya Akter Nirjona.",
         "StratifyX Global delivered the official website for Badrakanda High School, a government school project (2026).",
         "Represented StratifyX Global in the Promptcraft Challenge at the 5th National Data Science Summit 2026."
       ]
@@ -126,6 +127,21 @@ const PORTFOLIO_DATA = {
   },
 
   projects: [
+    {
+      id: "safeorder-wallet",
+      title: "SafeOrder Wallet – AI-Powered F-Commerce Trust & Escrow",
+      category: "AI & Systems",
+      description: "AI-assisted seller trust verification, delivery-based escrow payment release, and fair dispute resolution platform for Facebook commerce (F-commerce) in Bangladesh. Developed as a prototype for AI DEV FEST 2026 (AI Hackathon & Vibe Coding Track) representing StratifyX Global alongside team members Gulam Sakaria (Team Lead) and Sumiya Akter Nirjona. Features a calibrated LightGBM seller risk model with plain-language risk factors, a simulated wallet with milestone payment release upon delivery confirmation, prompt injection defense, and human-in-the-loop dispute triage.",
+      tags: ["Python", "FastAPI", "AI & ML", "LightGBM", "FinTech Escrow", "Cybersecurity"],
+      team: [
+        { name: "Gulam Sakaria (Lead)", url: "https://www.linkedin.com/in/gulamsakaria/" },
+        { name: "Md. Ashraful Islam", url: "https://www.linkedin.com/in/md-ashraful-islam25/" },
+        { name: "Sumiya Akter Nirjona", url: "https://www.linkedin.com/in/sumiya-akter-nirjona-590967433/" }
+      ],
+      codeLink: "https://github.com/gulamsakaria/safeorder",
+      liveLink: "https://safeorder.stratifyxglobal.com/",
+      image: null
+    },
     {
       id: "reliefx",
       title: "ReliefX – Smart Flood Relief Management System",
@@ -222,6 +238,14 @@ const PORTFOLIO_DATA = {
 
   achievements: [
     {
+      title: "AI DEV FEST 2026 – AI Hackathon & Vibe Coding Track",
+      organization: "DIU Computer & Programming Club (Title Sponsor: upay / UCB Fintech • Snacks Partner: ALL TIME)",
+      detail: "Proudly represented StratifyX Global alongside teammates Gulam Sakaria and Sumiya Akter Nirjona in the competitive AI Hackathon and Vibe Coding track. Built 'SafeOrder Wallet' under pressure—an innovative AI-assisted seller trust check, held payment escrow, and dispute resolution system addressing trust issues in Facebook commerce. Awarded Certificate of Participation, kits, and gifts.",
+      badge: "Hackathon Participant",
+      link: "https://safeorder.stratifyxglobal.com/",
+      linkText: "Try SafeOrder Wallet"
+    },
+    {
       title: "Promptcraft Challenge Participant",
       organization: "5th National Data Science Summit 2026 (DIU Dept. of Software Engineering & Data Science Lab)",
       detail: "Represented StratifyX Global in the competitive Promptcraft Challenge. Awarded Certificate of Participation.",
@@ -266,6 +290,12 @@ const PORTFOLIO_DATA = {
   ],
 
   certifications: [
+    {
+      title: "AI DEV FEST 2026 (AI Hackathon & Vibe Coding Track)",
+      issuer: "DIU Computer & Programming Club (DIU CPC)",
+      period: "2026",
+      icon: "fa-solid fa-laptop-code"
+    },
     {
       title: "TypeTrek Face-Off",
       issuer: "DIU Computer & Programming Club",

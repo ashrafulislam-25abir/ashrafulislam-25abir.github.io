@@ -1,76 +1,97 @@
 # Md. Ashraful Islam - Personal Portfolio
 
-A clean, modern, and professional personal portfolio website built with pure HTML, CSS, and vanilla JavaScript. No frameworks or build tools are required.
+🌐 **Live Website:** [https://ashrafulislam-25abir.github.io/](https://ashrafulislam-25abir.github.io/)  
+📁 **GitHub Repository:** [https://github.com/ashrafulislam-25abir/ashrafulislam-25abir.github.io](https://github.com/ashrafulislam-25abir/ashrafulislam-25abir.github.io)
 
-## Folder Structure
+A clean, modern, and professional personal portfolio website built with pure **HTML5, CSS3, and Vanilla JavaScript**. Fast, responsive, accessible, and completely framework-free.
+
+---
+
+## 🌟 Highlights & Featured Work
+
+- **SafeOrder Wallet:** AI-assisted seller trust check, delivery-based held payments escrow, and dispute resolution platform for Facebook commerce (built during **AI DEV FEST 2026** representing **StratifyX Global**).
+  - 🔗 [Live Demo](https://safeorder.stratifyxglobal.com/) | [GitHub Repository](https://github.com/gulamsakaria/safeorder)
+- **ReliefX:** Smart Flood Relief Management System using MySQL stored procedures, triggers, cryptographic hashing, and fraud prevention.
+- **Badrakanda High School Website:** Official government high school portal delivered by StratifyX Global.
+- **OmniCalc:** Multi-Model Domain-Specific Language (DSL) Calculator with Bison parser and compiler architecture.
+
+---
+
+## 📁 Folder Structure
 
 ```
 portfolio/
-├── index.html                 Main page with all sections
-├── 404.html                   Simple "page not found" page
-├── README.md                  How to edit, run and deploy
+├── index.html                 Main page with all semantic sections
+├── 404.html                   Custom responsive 404 page
+├── README.md                  Project documentation and deployment guide
 ├── css/
-│   ├── variables.css          Colors, fonts, spacing, light/dark theme variables
-│   ├── base.css               Reset, typography, buttons, shared utilities
-│   ├── layout.css             Container, grid, navbar, footer
-│   ├── sections.css           Styles for each section (hero, about, timeline, projects...)
-│   ├── animations.css         Reveal, hover and typing-cursor animations
-│   └── responsive.css         Tablet and mobile breakpoints
+│   ├── variables.css          Colors, typography, spacing, light/dark theme variables
+│   ├── base.css               CSS reset, typography, shared buttons, utilities
+│   ├── layout.css             Container, grids, sticky navbar, footer
+│   ├── sections.css           Section styles (hero, about, timeline, projects, skills...)
+│   ├── animations.css         Scroll reveals, card hovers, and typing cursor animations
+│   └── responsive.css         Breakpoints for mobile, tablet, and desktop
 ├── js/
-│   ├── data.js                ALL your content (projects, experience, skills...). Edit only this file to update the site
-│   ├── theme.js               Light/dark toggle, remembers choice
-│   ├── navbar.js              Sticky navbar, mobile menu, active link, scroll progress
-│   ├── typing.js              Typing headline effect
-│   ├── reveal.js              Scroll reveal and animated counters
-│   ├── render.js              Builds experience, education, skills, projects, etc. from data.js
-│   ├── projects.js            Project filter buttons
-│   ├── contact.js             Contact form (opens email app) and copy-email button
-│   └── main.js                Starts everything when the page loads
+│   ├── data.js                PORTFOLIO_DATA: Edit this file to update all content
+│   ├── theme.js               Light/Dark theme switcher with local storage persistence
+│   ├── navbar.js              Sticky blurred navbar, mobile drawer, scroll progress indicator
+│   ├── typing.js              Animated typewriter effect for hero headline
+│   ├── reveal.js              IntersectionObserver scroll reveal and animated counters
+│   ├── render.js              Dynamic DOM renderer for projects, experience, skills, certs...
+│   ├── projects.js            Category filter tabs with animated transitions
+│   ├── contact.js             Direct contact action and copy-email button
+│   └── main.js                Core initializer
 └── assets/
     ├── images/
-    │   ├── profile.jpg        Your photo (add yours)
-    │   ├── og-image.png       Preview image for link sharing (1200x630)
-    │   └── projects/          One image per project (optional)
-    ├── favicon.svg            Tab icon with your initials "AI"
+    │   ├── profile.jpg        Profile photo (640x640px)
+    │   ├── og-image.png       Social media preview image (1200x630px)
+    │   └── projects/          Project screenshots or banners
+    ├── favicon.svg            Custom initials tab icon
     └── cv/
-        └── Md_Ashraful_Islam_CV.pdf   Your CV for the Download button
+        └── Md_Ashraful_Islam_CV.docx   Curriculum Vitae for the Download button
 ```
 
-## How to Run Locally
+---
 
-You can run this website directly without any build tools:
+## 🚀 How to Run Locally
 
-1. **Option 1:** Simply open `index.html` in your web browser.
-2. **Option 2:** Use VS Code's **Live Server** extension (recommended for automatic reloading):
-   - Right-click `index.html` and select "Open with Live Server".
+You can preview the website locally without any build steps:
 
-## How to Edit Content
+1. **Option 1 (Direct):** Double-click `index.html` to open it in any web browser.
+2. **Option 2 (Live Server):** In VS Code, right-click `index.html` and select **"Open with Live Server"**.
+3. **Option 3 (Node.js):** Run `npx serve .` in the root directory.
 
-To update the website's content, you **only** need to edit `js/data.js`. All sections (Experience, Education, Skills, Projects, Achievements, Certifications, and Volunteering) are dynamically rendered from this file.
+---
 
-## Files to Add Manually
+## ✍️ How to Edit Content
 
-Before deploying, make sure you add the following files to their respective folders:
+To update your projects, skills, education, experience, achievements, or certifications, **you only need to edit [`js/data.js`](js/data.js)**. 
 
-- `assets/images/profile.jpg`: Your profile photo for the Hero section.
-- `assets/images/og-image.png`: A preview image (1200x630px) that shows up when sharing your link on social media.
-- `assets/images/projects/`: (Optional) Add project images here. If an image is missing, the site gracefully falls back to a gradient placeholder with initials.
-- `assets/cv/Md_Ashraful_Islam_CV.pdf`: Your resume/CV for the download button.
+All sections are rendered dynamically from `PORTFOLIO_DATA`.
 
-## How to Deploy to GitHub Pages
+---
 
-This site is completely static and ready for GitHub Pages hosting:
+## 📸 Updating Profile Photo & Certificates
 
-1. Create a new public repository on GitHub (e.g., `portfolio`).
-2. Upload or push all these files to the `main` branch of the repository.
-3. In your GitHub repository, go to **Settings** > **Pages**.
-4. Under "Source", select **Deploy from a branch**.
-5. Select the `main` branch and `/ (root)` folder.
-6. Click **Save**.
-7. In a few minutes, your site will be live at `https://yourusername.github.io/portfolio/`.
+1. **Profile Picture:**
+   - Place your desired photo into `assets/images/profile.jpg` (replace the existing file).
+   - The photo will update automatically across the Hero section.
 
-### Custom Domain
+2. **Certificates & Badges:**
+   - Add new entries to the `certifications` or `achievements` array in [`js/data.js`](js/data.js).
+   - You can add direct links with `credentialUrl` or `link` to allow visitors to view credentials online.
 
-If you want to use a custom domain (like `mdashrafulislam.com`):
-1. In the GitHub Pages settings, enter your domain under "Custom domain".
-2. Configure your domain registrar's DNS settings (add an A record pointing to GitHub's IPs or a CNAME pointing to your `github.io` page).
+---
+
+## 🌐 GitHub Pages Deployment
+
+This repository is configured as a GitHub User Page:
+
+- **Live URL:** `https://ashrafulislam-25abir.github.io/`
+- Every time you commit and push changes to the `main` branch, GitHub Pages automatically deploys the updated version within 1–2 minutes:
+
+```bash
+git add .
+git commit -m "Update portfolio content"
+git push origin main
+```

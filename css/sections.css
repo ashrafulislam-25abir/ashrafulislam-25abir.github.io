@@ -903,6 +903,39 @@
   flex-grow: 1;
 }
 
+.project-team {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-bottom: var(--space-4);
+  padding: 6px 12px;
+  background-color: var(--bg-tag);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-card);
+}
+
+.project-team .team-label {
+  font-weight: 600;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.project-team .team-members a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.project-team .team-members a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
 .project-tags {
   display: flex;
   flex-wrap: wrap;
@@ -1060,6 +1093,23 @@
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--accent);
+}
+
+.cert-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-top: 6px;
+  text-decoration: none;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.cert-link:hover {
+  color: var(--accent);
+  transform: translateX(2px);
 }
 
 /* ==========================================================================

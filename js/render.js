@@ -179,6 +179,7 @@
    * Helper: Select icon for project placeholder banner
    */
   function getProjectIcon(project) {
+    if (project.id === 'safeorder-wallet') return 'fa-solid fa-shield-halved';
     if (project.id === 'reliefx') return 'fa-solid fa-hand-holding-droplet';
     if (project.id === 'badrakanda-school') return 'fa-solid fa-school';
     if (project.id === 'omni-calc') return 'fa-solid fa-calculator';
@@ -235,6 +236,17 @@
         `;
       }
 
+      const teamHtml = (p.team && Array.isArray(p.team) && p.team.length > 0)
+        ? `
+          <div class="project-team">
+            <span class="team-label"><i class="fa-solid fa-users" aria-hidden="true"></i> Team:</span>
+            <span class="team-members">
+              ${p.team.map(m => m.url ? `<a href="${escapeHTML(m.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(m.name)}</a>` : escapeHTML(m.name)).join(', ')}
+            </span>
+          </div>
+        `
+        : '';
+
       return `
         <article class="project-card card reveal-fade" data-category="${escapeHTML(p.category)}">
           <div class="project-banner">
@@ -247,6 +259,7 @@
             </div>
             <h3 class="project-title">${titleHtml}</h3>
             <p class="project-description">${escapeHTML(p.description)}</p>
+            ${teamHtml}
             <div class="project-tags">
               ${tagsHtml}
             </div>
@@ -267,6 +280,14 @@
     if (!container || !Array.isArray(PORTFOLIO_DATA.achievements)) return;
 
     const html = PORTFOLIO_DATA.achievements.map(function (item) {
+      const linkHtml = item.link
+        ? `<div class="achievement-link-row" style="margin-top: 8px;">
+             <a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer" class="cert-link" aria-label="${escapeHTML(item.linkText || 'Learn More')}">
+               ${escapeHTML(item.linkText || 'Learn More')} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" style="font-size: 0.7rem;"></i>
+             </a>
+           </div>`
+        : '';
+
       return `
         <div class="achievement-card card reveal-fade">
           <div class="achievement-top">
@@ -275,6 +296,7 @@
           </div>
           <div class="achievement-org">${escapeHTML(item.organization)}</div>
           <p class="achievement-desc">${escapeHTML(item.detail)}</p>
+          ${linkHtml}
         </div>
       `;
     }).join('');
@@ -290,6 +312,12 @@
     if (!container || !Array.isArray(PORTFOLIO_DATA.certifications)) return;
 
     const html = PORTFOLIO_DATA.certifications.map(function (cert) {
+      const credLinkHtml = (cert.credentialUrl || cert.link)
+        ? `<a href="${escapeHTML(cert.credentialUrl || cert.link)}" target="_blank" rel="noopener noreferrer" class="cert-link" aria-label="View credential for ${escapeHTML(cert.title)}">
+             View Credential <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" style="font-size: 0.7rem;"></i>
+           </a>`
+        : '';
+
       return `
         <div class="cert-card card reveal-fade">
           <div class="cert-icon-box">
@@ -299,6 +327,7 @@
             <h3 class="cert-title">${escapeHTML(cert.title)}</h3>
             <span class="cert-issuer">${escapeHTML(cert.issuer)}</span>
             <span class="cert-period"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> ${escapeHTML(cert.period)}</span>
+            ${credLinkHtml}
           </div>
         </div>
       `;
