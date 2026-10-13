@@ -140,7 +140,7 @@ const PORTFOLIO_DATA = {
       ],
       codeLink: "https://github.com/gulamsakaria/safeorder",
       liveLink: "https://safeorder.stratifyxglobal.com/",
-      image: null
+      image: "assets/images/certificates/cert-ai-dev-fest-2026.jpg"
     },
     {
       id: "reliefx",
