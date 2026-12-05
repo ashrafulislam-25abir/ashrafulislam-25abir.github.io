@@ -53,7 +53,8 @@ portfolio/
     │   └── events/            Event & leadership photos (Research Poster, SQAT Summit, AI Builders Congress, Robo Tech Olympiad, DAIC...)
     ├── favicon.svg            Custom initials tab icon
     └── cv/
-        └── Md_Ashraful_Islam_CV.docx   Curriculum Vitae for the Download button
+        ├── Md_Ashraful_Islam_CV.docx             General CV (Software Engineering & Leadership)
+        └── Md_Ashraful_Islam_CV For Research.pdf Research CV (Research & Academic Focus)
 ```
 
 ---
@@ -99,6 +100,11 @@ All sections are rendered dynamically from `PORTFOLIO_DATA`.
 3. **Certificates & Badges:**
    - Add new entries to the `certifications` or `achievements` array in [`js/data.js`](js/data.js).
    - You can add direct links with `credentialUrl` or `link` to allow visitors to view credentials online.
+
+4. **Curriculum Vitae (Two Versions):**
+   - **Research CV (PDF):** `assets/cv/Md_Ashraful_Islam_CV For Research.pdf` — tailored for research collaborations and academic opportunities.
+   - **General CV (DOCX):** `assets/cv/Md_Ashraful_Islam_CV.docx` — focused on software engineering, AI/ML projects, and leadership.
+   - Both CVs are linked in the Hero CTA buttons and the Contact card.
 
 ---
 

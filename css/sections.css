@@ -1635,9 +1635,14 @@
 .contact-social-bar {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-3);
   padding-top: var(--space-4);
   border-top: 1px solid var(--border-card);
+}
+
+.contact-cv-bar {
+  margin-top: var(--space-4);
 }
 
 .social-bar-label {
@@ -1648,6 +1653,7 @@
 
 .social-bar-icons {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
 }
 

@@ -20,8 +20,8 @@ const PORTFOLIO_DATA = {
     linkedin: "https://www.linkedin.com/in/md-ashraful-islam25/",
     github: "https://github.com/ashrafulislam-25abir",
     stratifyxWebsite: "https://stratifyxglobal.com",
-    // TODO: Update cvPath to assets/cv/Md_Ashraful_Islam_CV.pdf once PDF CV is added to assets/cv/
     cvPath: "assets/cv/Md_Ashraful_Islam_CV.docx",
+    researchCvPath: "assets/cv/Md_Ashraful_Islam_CV%20For%20Research.pdf",
     languages: "Bengali (Native), English (Fluent)",
     aboutParagraphs: [
       "My interests lean strongly toward research. I am an Executive Member of the Research Wing at Daffodil AI Club, where I help create opportunities for students to explore research and showcase ideas. At StratifyX Global, I lead initiatives in research, content development and project management, and I enjoy turning research ideas into working AI-powered projects.",
