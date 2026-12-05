@@ -43,7 +43,7 @@ portfolio/
 │   └── main.js                Core initializer
 └── assets/
     ├── images/
-    │   ├── profile.jpg        Executive profile portrait (640x640px)
+    │   ├── profile.png        Executive profile portrait (1122x1402px)
     │   ├── projects/          Project photos (ReliefX, Badrakanda School, OmniCalc)
     │   ├── certificates/      Certificates (AI Dev Fest, Promptcraft, ICADHI, CyberCon, UNICEF...)
     │   └── events/            Event and presentation photos (Summit, ICADHI, Class Presentation...)
@@ -75,8 +75,8 @@ All sections are rendered dynamically from `PORTFOLIO_DATA`.
 ## 📸 Updating Profile Photo & Certificates
 
 1. **Profile Picture:**
-   - Place your desired photo into `assets/images/profile.jpg` (replace the existing file).
-   - The photo will update automatically across the Hero section.
+   - Place your desired photo into `assets/images/profile.png` (replace the existing file).
+   - The photo will update automatically across the Hero section, portrait lightbox preview, and social share metadata (`og:image` / `twitter:image`).
 
 2. **Certificates & Badges:**
    - Add new entries to the `certifications` or `achievements` array in [`js/data.js`](js/data.js).
