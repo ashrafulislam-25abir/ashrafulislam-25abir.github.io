@@ -65,6 +65,16 @@
         return `<li>${escapeHTML(bullet)}</li>`;
       }).join('');
 
+      const mediaActionHtml = exp.image
+        ? `
+          <div class="experience-actions">
+            <button type="button" class="action-pill-btn" data-preview-img="${escapeHTML(exp.image)}" data-preview-caption="${escapeHTML(exp.role + ' — ' + exp.company)}">
+              <i class="fa-solid fa-image" aria-hidden="true"></i> View Appointment Card
+            </button>
+          </div>
+        `
+        : '';
+
       return `
         <div class="timeline-item reveal-fade">
           <div class="timeline-marker" aria-hidden="true"></div>
@@ -83,6 +93,7 @@
             <ul class="timeline-bullets">
               ${bulletsHtml}
             </ul>
+            ${mediaActionHtml}
           </div>
         </div>
       `;
@@ -141,6 +152,7 @@
     if (!container || !PORTFOLIO_DATA.skills) return;
 
     const iconsMap = {
+      "Research": "fa-solid fa-microscope",
       "Programming": "fa-solid fa-code",
       "Databases & Frameworks": "fa-solid fa-database",
       "Learning now": "fa-solid fa-rocket",
@@ -179,6 +191,10 @@
    * Helper: Select icon for project placeholder banner
    */
   function getProjectIcon(project) {
+    if (project.id === 'reliefx-2') return 'fa-solid fa-hand-holding-heart';
+    if (project.id === 'aquasense-ai') return 'fa-solid fa-droplet';
+    if (project.id === 'commentlens-ai') return 'fa-solid fa-comments';
+    if (project.id === 'newslensbd') return 'fa-solid fa-newspaper';
     if (project.id === 'safeorder-wallet') return 'fa-solid fa-shield-halved';
     if (project.id === 'reliefx') return 'fa-solid fa-hand-holding-droplet';
     if (project.id === 'badrakanda-school') return 'fa-solid fa-school';
@@ -215,6 +231,9 @@
         return `<span class="project-tag-chip">${escapeHTML(t)}</span>`;
       }).join('');
 
+      const liveButtonLabel = p.liveLabel ? escapeHTML(p.liveLabel) : 'Live';
+      const categoriesList = [p.category].concat(Array.isArray(p.extraCategories) ? p.extraCategories : []);
+
       // Build Link Buttons (Only if link is present)
       const hasLinks = Boolean(p.codeLink || p.liveLink);
       let linksHtml = '';
@@ -228,8 +247,8 @@
               </a>
             ` : ''}
             ${p.liveLink ? `
-              <a href="${escapeHTML(p.liveLink)}" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="View live project">
-                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live
+              <a href="${escapeHTML(p.liveLink)}" target="_blank" rel="noopener noreferrer" class="project-link-btn" aria-label="View ${liveButtonLabel} for ${escapeHTML(p.title)}">
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> ${liveButtonLabel}
               </a>
             ` : ''}
           </div>
@@ -249,7 +268,9 @@
 
       const bannerHtml = p.image
         ? `<div class="project-banner has-image" data-preview-img="${escapeHTML(p.image)}" data-preview-caption="${escapeHTML(p.title)}" role="button" tabindex="0" aria-label="View photo for ${escapeHTML(p.title)}">
-             <img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.title)}" class="project-banner-img" loading="lazy" />
+             <div class="project-banner-pattern banner-fallback-el" aria-hidden="true" style="display: none;"></div>
+             <i class="${bannerIcon} project-banner-icon banner-fallback-el" aria-hidden="true" style="display: none;"></i>
+             <img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.title)}" class="project-banner-img" loading="lazy" onerror="var p=this.parentElement; this.style.display='none'; p.classList.remove('has-image'); p.removeAttribute('data-preview-img'); p.removeAttribute('role'); p.removeAttribute('tabindex'); var o=p.querySelector('.project-banner-overlay'); if(o) o.style.display='none'; p.querySelectorAll('.banner-fallback-el').forEach(function(el){el.style.display='';});" />
              <div class="project-banner-overlay" aria-hidden="true">
                <span class="banner-zoom-badge"><i class="fa-solid fa-expand"></i> View Photo</span>
              </div>
@@ -260,11 +281,12 @@
            </div>`;
 
       return `
-        <article class="project-card card reveal-fade" data-category="${escapeHTML(p.category)}">
+        <article class="project-card card reveal-fade" data-category="${escapeHTML(p.category)}" data-categories="${escapeHTML(categoriesList.join(', '))}">
           ${bannerHtml}
           <div class="project-body">
             <div class="project-category-row">
               <span class="project-category-badge">${escapeHTML(p.category)}</span>
+              ${p.badge ? `<span class="project-award-badge"><i class="fa-solid fa-trophy" aria-hidden="true"></i> ${escapeHTML(p.badge)}</span>` : ''}
             </div>
             <h3 class="project-title">${titleHtml}</h3>
             <p class="project-description">${escapeHTML(p.description)}</p>
@@ -282,18 +304,67 @@
   }
 
   /**
-   * 6. Render Achievements & Events
+   * 6. Render Achievements & Events (plus Recent Highlights strip)
    */
   function renderAchievements() {
+    const highlightsContainer = document.getElementById('recent-highlights-container');
     const container = document.getElementById('achievements-container');
     if (!container || !Array.isArray(PORTFOLIO_DATA.achievements)) return;
+
+    if (highlightsContainer) {
+      const topHighlights = PORTFOLIO_DATA.achievements.slice(0, 3);
+      if (topHighlights.length > 0) {
+        const highlightCardsHtml = topHighlights.map(function (item) {
+          const previewSrc = item.image || item.eventImage;
+          return `
+            <article class="highlight-award-card card reveal-fade">
+              <div class="highlight-award-header">
+                <div class="highlight-trophy-box" aria-hidden="true">
+                  <i class="fa-solid fa-trophy"></i>
+                </div>
+                ${item.badge ? `<span class="highlight-rank-badge">${escapeHTML(item.badge)}</span>` : ''}
+              </div>
+              <h3 class="highlight-award-title">${escapeHTML(item.title)}</h3>
+              <div class="highlight-award-org">${escapeHTML(item.organization)}</div>
+              <p class="highlight-award-desc">${escapeHTML(item.detail)}</p>
+              ${(previewSrc || item.link) ? `
+                <div class="highlight-award-actions">
+                  ${previewSrc ? `
+                    <button type="button" class="action-pill-btn" data-preview-img="${escapeHTML(previewSrc)}" data-preview-caption="${escapeHTML(item.title)}">
+                      <i class="fa-solid fa-expand" aria-hidden="true"></i> Preview
+                    </button>
+                  ` : ''}
+                  ${item.link ? `
+                    <a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer" class="cert-link">
+                      ${escapeHTML(item.linkText || 'Learn More')} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" style="font-size: 0.7rem;"></i>
+                    </a>
+                  ` : ''}
+                </div>
+              ` : ''}
+            </article>
+          `;
+        }).join('');
+
+        highlightsContainer.innerHTML = `
+          <div class="highlights-strip-header reveal-fade">
+            <span class="highlights-strip-label"><i class="fa-solid fa-star" aria-hidden="true"></i> Recent Highlights</span>
+          </div>
+          <div class="highlights-grid">
+            ${highlightCardsHtml}
+          </div>
+        `;
+      }
+    }
 
     const html = PORTFOLIO_DATA.achievements.map(function (item) {
       const primaryMedia = item.image || item.eventImage;
       const mediaHtml = primaryMedia
         ? `
           <div class="achievement-media" data-preview-img="${escapeHTML(primaryMedia)}" data-preview-caption="${escapeHTML(item.title)}" role="button" tabindex="0" aria-label="View preview for ${escapeHTML(item.title)}">
-            <img src="${escapeHTML(primaryMedia)}" alt="${escapeHTML(item.title)}" class="achievement-thumbnail" loading="lazy" />
+            <div class="achievement-media-fallback" style="display: none;" aria-hidden="true">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <img src="${escapeHTML(primaryMedia)}" alt="${escapeHTML(item.title)}" class="achievement-thumbnail" loading="lazy" onerror="var p=this.parentElement; this.style.display='none'; p.removeAttribute('data-preview-img'); p.removeAttribute('role'); p.removeAttribute('tabindex'); var o=p.querySelector('.achievement-media-overlay'); if(o) o.style.display='none'; var f=p.querySelector('.achievement-media-fallback'); if(f) f.style.display='flex';" />
             <div class="achievement-media-overlay" aria-hidden="true">
               <i class="fa-solid fa-expand"></i> View Full Preview
             </div>
@@ -487,8 +558,18 @@
   }
 
   /**
-   * Universal Lightbox Modal Controls
+   * Universal Lightbox Modal Controls (with focus trapping & restoration)
    */
+  let lastFocusedBeforeModal = null;
+
+  function getModalFocusableElements(modal) {
+    return Array.prototype.slice.call(
+      modal.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')
+    ).filter(function (el) {
+      return el.offsetParent !== null;
+    });
+  }
+
   window.openImageModal = function (src, caption) {
     if (!src) return;
     const modal = document.getElementById('image-modal');
@@ -496,6 +577,8 @@
     const modalCaption = document.getElementById('modal-caption');
     const modalDownload = document.getElementById('modal-download-btn');
     if (!modal || !modalImg) return;
+
+    lastFocusedBeforeModal = document.activeElement;
 
     modalImg.src = src;
     modalImg.alt = caption || 'Preview';
@@ -505,14 +588,26 @@
     modal.classList.add('is-active');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+
+    const closeBtn = modal.querySelector('.modal-close-btn');
+    if (closeBtn) {
+      requestAnimationFrame(function () {
+        closeBtn.focus();
+      });
+    }
   };
 
   window.closeImageModal = function () {
     const modal = document.getElementById('image-modal');
-    if (!modal) return;
+    if (!modal || !modal.classList.contains('is-active')) return;
     modal.classList.remove('is-active');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+
+    if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+      lastFocusedBeforeModal.focus();
+      lastFocusedBeforeModal = null;
+    }
   };
 
   // Global event delegation: Click on ANY element with data-preview-img opens the image
@@ -533,10 +628,31 @@
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      window.closeImageModal();
-      return;
+    const modal = document.getElementById('image-modal');
+    const isModalOpen = modal && modal.classList.contains('is-active');
+
+    if (isModalOpen) {
+      if (e.key === 'Escape') {
+        window.closeImageModal();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = getModalFocusableElements(modal);
+        if (focusables.length > 0) {
+          const firstEl = focusables[0];
+          const lastEl = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === firstEl) {
+            e.preventDefault();
+            lastEl.focus();
+          } else if (!e.shiftKey && document.activeElement === lastEl) {
+            e.preventDefault();
+            firstEl.focus();
+          }
+        }
+        return;
+      }
     }
+
     if (e.key === 'Enter' || e.key === ' ') {
       const activeEl = document.activeElement;
       if (activeEl && activeEl.hasAttribute('data-preview-img')) {

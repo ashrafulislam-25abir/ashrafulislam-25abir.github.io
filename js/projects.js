@@ -16,8 +16,10 @@
 
       projectCards.forEach(function (card) {
         const cardCategory = card.getAttribute('data-category');
+        const categoriesAttr = card.getAttribute('data-categories') || cardCategory || '';
+        const categoriesList = categoriesAttr.split(',').map(function (c) { return c.trim(); });
 
-        if (selectedCategory === 'All' || cardCategory === selectedCategory) {
+        if (selectedCategory === 'All' || categoriesList.indexOf(selectedCategory) !== -1) {
           card.classList.remove('filter-hide');
           card.classList.add('filter-show');
         } else {

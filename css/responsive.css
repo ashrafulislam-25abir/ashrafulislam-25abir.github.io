@@ -30,6 +30,10 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .highlights-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .about-grid {
     grid-template-columns: 1fr;
     gap: var(--space-6);
@@ -137,6 +141,11 @@
     margin-right: auto;
   }
 
+  .hero-roles-line {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
   .hero-cta-buttons {
     justify-content: center;
   }
@@ -182,6 +191,10 @@
   }
 
   .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .highlights-grid {
     grid-template-columns: 1fr;
   }
 
