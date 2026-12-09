@@ -1,7 +1,8 @@
 # Md. Ashraful Islam - Personal Portfolio
 
 🌐 **Live Website:** [https://ashrafulislam-25abir.github.io/](https://ashrafulislam-25abir.github.io/)  
-📁 **GitHub Repository:** [https://github.com/ashrafulislam-25abir/ashrafulislam-25abir.github.io](https://github.com/ashrafulislam-25abir/ashrafulislam-25abir.github.io)
+📁 **GitHub Repository:** [https://github.com/ashrafulislam-25abir/ashrafulislam-25abir.github.io](https://github.com/ashrafulislam-25abir/ashrafulislam-25abir.github.io)  
+🎓 **Google Sites Portfolio:** [https://sites.google.com/diu.edu.bd/ashraful-islam-portfolio](https://sites.google.com/diu.edu.bd/ashraful-islam-portfolio)
 
 A clean, modern, and professional personal portfolio website built with pure **HTML5, CSS3, and Vanilla JavaScript**. Fast, responsive, accessible, and completely framework-free.
 
@@ -49,7 +50,7 @@ portfolio/
     ├── images/
     │   ├── profile.png        Executive profile portrait (1122x1402px)
     │   ├── projects/          Project photos (ReliefX 2.0, AquaSense AI, CommentLens AI, NewsLensBD, ReliefX, Badrakanda School, OmniCalc)
-    │   ├── certificates/      Certificates (Research Poster 2026, AI Dev Fest, Promptcraft, ICADHI, CyberCon, UNICEF...)
+    │   ├── certificates/      Certificates (GoEdu.ac, SQAT Summit 2026, Research Poster 2026, AI Dev Fest, Promptcraft, ICADHI, CyberCon, UNICEF...)
     │   └── events/            Event & leadership photos (Research Poster, SQAT Summit, AI Builders Congress, Robo Tech Olympiad, DAIC...)
     ├── favicon.svg            Custom initials tab icon
     └── cv/
@@ -96,6 +97,11 @@ All sections are rendered dynamically from `PORTFOLIO_DATA`.
    - `assets/images/events/robo-tech-olympiad-2026.jpg`
    - `assets/images/events/daic-executive-member-2026.jpg`
    - `assets/images/certificates/cert-research-poster-2026.jpg`
+   - `assets/images/certificates/cert-sqat-summit-2026.jpg`
+   - `assets/images/certificates/cert-goedu-hill-climbing-2026.jpg`
+   - `assets/images/certificates/cert-goedu-know-thyself-2026.jpg`
+   - `assets/images/certificates/cert-goedu-self-esteem-2026.jpg`
+   - `assets/images/certificates/cert-goedu-chatgpt-basics-2026.jpg`
 
 3. **Certificates & Badges:**
    - Add new entries to the `certifications` or `achievements` array in [`js/data.js`](js/data.js).

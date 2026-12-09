@@ -20,6 +20,7 @@ const PORTFOLIO_DATA = {
     linkedin: "https://www.linkedin.com/in/md-ashraful-islam25/",
     github: "https://github.com/ashrafulislam-25abir",
     stratifyxWebsite: "https://stratifyxglobal.com",
+    googleSitesPortfolio: "https://sites.google.com/diu.edu.bd/ashraful-islam-portfolio",
     cvPath: "assets/cv/Md_Ashraful_Islam_CV.docx",
     researchCvPath: "assets/cv/Md_Ashraful_Islam_CV%20For%20Research.pdf",
     languages: "Bengali (Native), English (Fluent)",
@@ -321,8 +322,8 @@ const PORTFOLIO_DATA = {
       highlight: true,
       link: "https://sqat.site",
       linkText: "SQAT Summit",
-      image: "assets/images/events/sqat-summit-2026.jpg",
-      eventImage: "assets/images/events/sqat-summit-2026-ceremony.jpg"
+      image: "assets/images/certificates/cert-sqat-summit-2026.jpg",
+      eventImage: "assets/images/events/sqat-summit-2026.jpg"
     },
     {
       title: "Finalist, AI Builders Congress 2026",
@@ -409,6 +410,46 @@ const PORTFOLIO_DATA = {
   ],
 
   certifications: [
+    {
+      title: "Optimization Using Artificial Intelligence: Hill Climbing Algorithm",
+      issuer: "GoEdu.ac (GEAC Accredited)",
+      period: "December 4, 2026",
+      icon: "fa-solid fa-brain",
+      description: "Completed with distinction from GoEdu.ac under Instructor Nuruzzaman Faruqui, covering AI optimization and the hill climbing algorithm.",
+      image: "assets/images/certificates/cert-goedu-hill-climbing-2026.jpg"
+    },
+    {
+      title: "Know Thyself – Get Selectively Better",
+      issuer: "GoEdu.ac (GEAC Accredited)",
+      period: "December 4, 2026",
+      icon: "fa-solid fa-compass",
+      description: "Completed with distinction from GoEdu.ac under Instructor Dr. Md. Sabur Khan, focused on self-awareness and personal effectiveness.",
+      image: "assets/images/certificates/cert-goedu-know-thyself-2026.jpg"
+    },
+    {
+      title: "Self Esteem & Be You",
+      issuer: "GoEdu.ac (GEAC Accredited)",
+      period: "December 4, 2026",
+      icon: "fa-solid fa-user-check",
+      description: "Completed with distinction from GoEdu.ac under Instructor Nishat Tasnim, focused on confidence, self-esteem, and authentic personal growth.",
+      image: "assets/images/certificates/cert-goedu-self-esteem-2026.jpg"
+    },
+    {
+      title: "ChatGPT Basics, Usage and Prospects",
+      issuer: "GoEdu.ac (GEAC Accredited)",
+      period: "December 3, 2026",
+      icon: "fa-solid fa-robot",
+      description: "Completed with distinction from GoEdu.ac under Instructor Foyjunnessa Happy, covering ChatGPT fundamentals, practical usage, and prospects.",
+      image: "assets/images/certificates/cert-goedu-chatgpt-basics-2026.jpg"
+    },
+    {
+      title: "SQAT Summit 2026 – 4th Place in Project Showcasing (ReliefX 2.0)",
+      issuer: "Dept. of Software Engineering & SQAT, DIU",
+      period: "November 18, 2026",
+      icon: "fa-solid fa-trophy",
+      description: "Certificate of Achievement presented to StratifyX Global for securing 4th Place in Project Showcasing at SQAT Summit 2026 with ReliefX 2.0.",
+      image: "assets/images/certificates/cert-sqat-summit-2026.jpg"
+    },
     {
       title: "Research Poster Competition 2026 – Final Round Certificate of Achievement",
       issuer: "Department of CSE & Daffodil AI Club, DIU",

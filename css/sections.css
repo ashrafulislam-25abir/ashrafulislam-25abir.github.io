@@ -1361,6 +1361,13 @@
   flex-grow: 1;
 }
 
+.cert-desc {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin-bottom: var(--space-3);
+}
+
 .btn-cert-view {
   background: var(--accent-light);
   color: var(--accent);

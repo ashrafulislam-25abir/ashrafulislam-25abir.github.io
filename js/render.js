@@ -470,6 +470,7 @@
               <span class="cert-period-badge"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> ${escapeHTML(cert.period)}</span>
             </div>
             <h3 class="cert-title">${escapeHTML(cert.title)}</h3>
+            ${cert.description ? `<p class="cert-desc">${escapeHTML(cert.description)}</p>` : ''}
             <div class="cert-actions-row">
               ${viewBtnHtml}
               ${credLinkHtml}
